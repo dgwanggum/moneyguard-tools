@@ -179,7 +179,7 @@
     setText("#pensionRate", gross === 0 ? "—" : p.rateLabel + (p.rate === 0.165 ? " (국세 15% + 지방세)" : " (국세 12% + 지방세)"));
     setText("#pensionEligible", won(p.eligible) + "원");
     setText("#pensionRemaining", won(p.remaining) + "원");
-    setText("#pensionMore", p.remaining > 0 ? "+" + won(p.creditIfFull) + "원" : "한도 소진");
+    setText("#pensionMore", gross === 0 ? "—" : (p.remaining > 0 ? "+" + won(p.creditIfFull) + "원" : "한도 소진"));
     $("#pensionBar").style.width = Math.min(100, (p.eligible / PENSION_TOTAL_LIMIT) * 100) + "%";
     setText("#pensionBarCap", Math.round((p.eligible / PENSION_TOTAL_LIMIT) * 1000) / 10 + "%");
 
