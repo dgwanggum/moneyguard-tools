@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 연말정산 막판 절세 시뮬레이터 | 생활경제 방어노트</title>
+<meta name="description" content="12월 31일 전에 넣을 돈과 쓸 카드를 정하세요. 연금저축·IRP 900만원, 신용카드 15%·체크카드 30%, 월세 15~17% — 2026년 귀속 국세청 기준으로 세액공제와 소득공제를 바로 계산합니다.">
+<meta name="theme-color" content="#f4f7fb">
+<meta property="og:title" content="2026 연말정산 막판 절세 시뮬레이터">
+<meta property="og:description" content="연금저축·IRP, 카드, 월세 세 가지만 입력하면 올해 절세액이 바로 나옵니다. 2026년 귀속 국세청 기준.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232f6bff'/%3E%3Ctext x='50' y='70' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="https://moneyguardnote.tistory.com/" target="_blank" rel="noopener">
+    <span class="dot" aria-hidden="true"></span>생활경제 방어노트
+  </a>
+  <span class="chip">무료 계산기</span>
+</header>
+
+<main class="page">
+
+  <section class="hero">
+    <span class="eyebrow"><b>2026년 귀속</b>2027년 1~2월 연말정산 기준</span>
+    <h1>12월 31일 전,<br><span class="accent">얼마를 넣고 얼마를 써야 할까</span></h1>
+    <p class="lede">연금저축·IRP, 카드, 월세. 세 가지만 입력하면 올해 내 세액공제와 소득공제가 바로 나옵니다. 해가 바뀌면 소급되지 않는 항목부터 확인하세요.</p>
+    <div class="stamp">
+      <span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0e9f74" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+        국세청 안내·법령 원문 확인 (2026.12.4)
+      </span>
+      <span>입력한 금액은 서버로 전송되지 않습니다</span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="incomeTitle">
+    <div class="card-head">
+      <div class="step" aria-hidden="true">0</div>
+      <div>
+        <h2 id="incomeTitle">내 총급여</h2>
+        <p class="desc">모든 계산의 기준입니다. 연봉이 아니라 <b>비과세를 뺀 총급여</b>를 넣으세요.</p>
+      </div>
+    </div>
+    <div class="fields">
+      <div class="field">
+        <label for="gross">2026년 총급여</label>
+        <div class="input-wrap">
+          <input id="gross" type="text" inputmode="numeric" placeholder="예: 50,000,000" autocomplete="off">
+          <span class="unit">원</span>
+        </div>
+        <span class="hint">원천징수영수증·홈택스에서 확인</span>
+      </div>
+      <div class="field">
+        <label>&nbsp;</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn-ghost" id="exampleBtn">예시로 체험하기</button>
+          <button type="button" class="btn-ghost" id="resetBtn">입력 초기화</button>
+        </div>
+      </div>
+    </div>
+    <label class="toggle" for="otherIncome">
+      <input type="checkbox" id="otherIncome">
+      <span>근로소득 외 소득이 있어 <b>종합소득금액이 4,500만원을 초과</b>합니다. (해당하면 공제율이 한 단계 낮아집니다)</span>
+    </label>
+  </section>
+
+  <div class="grid" id="resultArea">
+
+    <div>
+
+      <!-- 1. 연금계좌 -->
+      <section class="card" aria-labelledby="pensionTitle">
+        <div class="card-head">
+          <div class="step" aria-hidden="true">1</div>
+          <div>
+            <h2 id="pensionTitle">연금저축 · IRP</h2>
+            <p class="desc">12월 31일 입금분까지 세액공제. 금액이 가장 큰 절세 항목입니다.</p>
+          </div>
+        </div>
+        <div class="pills">
+          <span class="pill">연금저축 600만원</span>
+          <span class="pill">IRP 합산 900만원</span>
+          <span class="pill">16.5% / 13.2%</span>
+        </div>
+
+        <div class="fields">
+          <div class="field">
+            <label for="pensionSavings">연금저축 납입액 (올해)</label>
+            <div class="input-wrap">
+              <input id="pensionSavings" type="text" inputmode="numeric" placeholder="0" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="pensionIrp">IRP · DC 본인 추가 납입액</label>
+            <div class="input-wrap">
+              <input id="pensionIrp" type="text" inputmode="numeric" placeholder="0" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="result" aria-live="polite">
+          <div class="label">예상 세액공제 (지방소득세 포함)</div>
+          <div class="big zero" id="pensionCredit">—</div>
+          <ul class="rows">
+            <li class="row"><dt>적용 공제율</dt><dd id="pensionRate">—</dd></li>
+            <li class="row"><dt>공제 대상 납입액</dt><dd id="pensionEligible">0원</dd></li>
+            <li class="row"><dt>900만원까지 남은 금액</dt><dd id="pensionRemaining">0원</dd></li>
+            <li class="row"><dt>끝까지 채우면 추가</dt><dd class="mint" id="pensionMore">—</dd></li>
+          </ul>
+          <div class="bar mint" role="img" aria-label="연금계좌 한도 소진율"><i id="pensionBar"></i></div>
+          <div class="bar-cap"><span>0원</span><span id="pensionBarCap">0%</span><span>900만원</span></div>
+        </div>
+
+        <p class="note warn" id="savingsOverNote" hidden>
+          연금저축은 <b>600만원까지만</b> 공제됩니다. 초과 <span id="savingsOverAmount">0원</span>은 IRP로 옮겨도 올해 공제되지 않습니다(계좌 간 이전금은 공제 대상 아님).
+        </p>
+        <p class="note">
+          공제 대상은 올해 <b>본인이 새로 넣은 돈</b>입니다. 회사 부담금, 퇴직금으로 넘어온 금액, 다른 연금계좌에서 옮긴 금액은 빠집니다.
+          세액공제는 결정세액을 넘지 못하므로, 카드·의료비 공제를 이미 다 받아 낼 세금이 없다면 추가 납입의 환급 효과도 없습니다.
+        </p>
+      </section>
+
+      <!-- 2. 카드 -->
+      <section class="card" aria-labelledby="cardTitle">
+        <div class="card-head">
+          <div class="step" aria-hidden="true">2</div>
+          <div>
+            <h2 id="cardTitle">신용카드 · 체크카드</h2>
+            <p class="desc">총급여의 25%를 넘긴 사용액부터 소득공제가 시작됩니다.</p>
+          </div>
+        </div>
+        <div class="pills">
+          <span class="pill">신용 15%</span>
+          <span class="pill">체크·현금영수증 30%</span>
+          <span class="pill">전통시장·대중교통 40%</span>
+        </div>
+
+        <div class="fields">
+          <div class="field">
+            <label for="cardCredit">신용카드 사용액</label>
+            <div class="input-wrap">
+              <input id="cardCredit" type="text" inputmode="numeric" placeholder="0" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">전통시장·대중교통·문화체육 제외</span>
+          </div>
+          <div class="field">
+            <label for="cardDebit">체크카드 · 현금영수증</label>
+            <div class="input-wrap">
+              <input id="cardDebit" type="text" inputmode="numeric" placeholder="0" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">직불·선불카드 포함</span>
+          </div>
+          <div class="field">
+            <label for="cardMarket">전통시장 사용액</label>
+            <div class="input-wrap">
+              <input id="cardMarket" type="text" inputmode="numeric" placeholder="0" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="cardTransit">대중교통 이용액</label>
+            <div class="input-wrap">
+              <input id="cardTransit" type="text" inputmode="numeric" placeholder="0" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <div class="field" id="cardCultureWrap">
+            <label for="cardCulture">문화체육 사용액</label>
+            <div class="input-wrap">
+              <input id="cardCulture" type="text" inputmode="numeric" placeholder="0" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint" id="cultureHint">도서·공연·영화·체육시설 (총급여 7,000만원 이하)</span>
+          </div>
+          <div class="field">
+            <label for="kids">자녀 등 부양가족 수</label>
+            <div class="input-wrap">
+              <select id="kids">
+                <option value="0">없음</option>
+                <option value="1">1명</option>
+                <option value="2">2명 이상</option>
+              </select>
+            </div>
+            <span class="hint">2026년 사용분부터 기본 한도 확대</span>
+          </div>
+        </div>
+
+        <div class="result" aria-live="polite">
+          <div class="label">예상 소득공제</div>
+          <div class="big zero" id="cardDeduction">—</div>
+          <ul class="rows">
+            <li class="row"><dt>최저사용금액 (총급여 25%)</dt><dd id="cardThreshold">—</dd></li>
+            <li class="row"><dt>문턱을 넘은 사용액</dt><dd id="cardOver">—</dd></li>
+            <li class="row"><dt>기본 한도 · <span id="cardLimitLabel">자녀 등 없음</span></dt><dd id="cardBaseLimit">—</dd></li>
+            <li class="row"><dt>기본 한도 남은 금액</dt><dd id="cardRemaining">—</dd></li>
+          </ul>
+          <div class="bar" role="img" aria-label="카드 소득공제 기본 한도 소진율"><i id="cardBar"></i></div>
+          <div class="bar-cap"><span>0원</span><span>기본 한도</span></div>
+        </div>
+
+        <p class="note" id="cardTip" hidden></p>
+        <p class="note">
+          카드 소득공제는 세금을 직접 깎지 않고 <b>과세표준을 줄이는</b> 방식입니다. 실제 절세액은 본인 과세표준 구간의 세율에 따라 달라지므로, 위 금액은 '공제액'으로만 읽어 주세요.
+          공제 한도는 신용카드·체크카드·현금영수증을 합쳐 적용되고, 전통시장·대중교통·문화체육분은 별도 추가 한도(총급여 7,000만원 이하 300만원, 초과 200만원)가 있습니다.
+        </p>
+      </section>
+
+      <!-- 3. 월세 -->
+      <section class="card" aria-labelledby="rentTitle">
+        <div class="card-head">
+          <div class="step" aria-hidden="true">3</div>
+          <div>
+            <h2 id="rentTitle">월세</h2>
+            <p class="desc">12월 31일 기준 무주택 세대주. 총급여 8,000만원 이하만 대상입니다.</p>
+          </div>
+        </div>
+        <div class="pills">
+          <span class="pill">17% / 15%</span>
+          <span class="pill">연 1,000만원 한도</span>
+          <span class="pill">세액공제</span>
+        </div>
+
+        <div class="fields">
+          <div class="field">
+            <label for="rentMonthly">월세 (한 달)</label>
+            <div class="input-wrap">
+              <input id="rentMonthly" type="text" inputmode="numeric" placeholder="0" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint">관리비·월세 지원금은 제외</span>
+          </div>
+          <div class="field">
+            <label for="rentMonths">올해 낸 개월 수</label>
+            <div class="input-wrap">
+              <select id="rentMonths">
+                <option value="12">12개월</option>
+                <option value="11">11개월</option>
+                <option value="10">10개월</option>
+                <option value="9">9개월</option>
+                <option value="8">8개월</option>
+                <option value="7">7개월</option>
+                <option value="6">6개월</option>
+                <option value="5">5개월</option>
+                <option value="4">4개월</option>
+                <option value="3">3개월</option>
+                <option value="2">2개월</option>
+                <option value="1">1개월</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="result" aria-live="polite">
+          <div class="label">예상 세액공제</div>
+          <div class="big zero" id="rentCredit">—</div>
+          <ul class="rows">
+            <li class="row"><dt>적용 공제율</dt><dd id="rentRate">—</dd></li>
+            <li class="row"><dt>공제 대상 월세 (한도 적용)</dt><dd id="rentBase">—</dd></li>
+            <li class="row"><dt>연간 월세 합계</dt><dd id="rentAnnual">—</dd></li>
+            <li class="row"><dt>한도</dt><dd id="rentLimitHit">—</dd></li>
+          </ul>
+        </div>
+
+        <p class="note warn" id="rentNote" hidden></p>
+        <p class="note">
+          요건은 <b>12월 31일 현재</b> 무주택 세대(세대주 또는 조건을 갖춘 세대원), 임대차계약서 주소로 전입신고, 국민주택규모(85㎡) 또는 기준시가 4억원 이하 주택입니다.
+          계좌이체 영수증 등 지급 증빙을 남기고, 주민등록등본·임대차계약서 사본과 함께 회사에 제출하세요.
+          2026년에 낸 월세부터는 요건을 갖춘 배우자도 각자 공제를 받을 수 있지만, 부부 합산 1,000만원이 한도입니다.
+        </p>
+      </section>
+
+    </div>
+
+    <aside>
+      <div class="summary" aria-live="polite">
+        <h2>이번 12월, 내 절세</h2>
+        <p class="sub">2026년 귀속 · 지방소득세 포함 기준</p>
+        <div class="total-line">
+          <div class="k">세액공제 합계 <span aria-hidden="true">(연금 + 월세)</span></div>
+          <div class="v" id="sumCredit"><span>—</span></div>
+        </div>
+        <div class="total-line">
+          <div class="k">카드 소득공제</div>
+          <div class="v plain" id="sumCard"><span>—</span></div>
+        </div>
+        <p class="muted" id="sumHint">총급여를 입력하면 계산됩니다.</p>
+        <div class="tipbox">
+          <b>세액공제</b>는 산출세액에서 직접 빠지지만 결정세액을 넘지 못합니다.<br>
+          <b>카드 소득공제</b>는 과세표준을 줄여, 실제 절세액은 적용 세율에 따라 달라집니다.
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- 체크리스트 -->
+  <section class="checklist card" aria-labelledby="checkTitle">
+    <div class="check-head">
+      <div>
+        <h2 id="checkTitle">12월 31일 전 체크리스트</h2>
+        <p>해가 바뀌면 소급되지 않는 항목만 모았습니다. 해당되는 것부터 지금 처리하세요.</p>
+      </div>
+      <span class="progress-pill">완료 <b id="checkCount">0 / 12</b></span>
+    </div>
+    <div class="bar" role="img" aria-label="체크리스트 완료율" style="margin:0 0 14px"><i id="checkBar"></i></div>
+
+    <div class="checks" id="checklist">
+      <label class="check"><input type="checkbox" id="chk1"><span class="txt"><span class="t">연금저축 600만원 · IRP 합산 900만원까지 납입 마쳤다</span><span class="m">12월 31일 입금분까지. 금융사별 마감 시각이 달라 사흘 전에는 넣는 편이 안전합니다.<span class="when">12/31</span></span></span></label>
+      <label class="check"><input type="checkbox" id="chk2"><span class="txt"><span class="t">ISA 만기자금을 연금계좌로 옮겼다 (해당 시)</span><span class="m">만기 후 60일 안, 옮긴 해에만 10%(최대 300만원) 한도가 늘어납니다.<span class="when">만기 후 60일</span></span></span></label>
+      <label class="check"><input type="checkbox" id="chk3"><span class="txt"><span class="t">남은 12월 지출은 체크카드 · 현금영수증으로 결제한다</span><span class="m">총급여 25% 문턱을 이미 넘겼다면 공제율이 15% → 30%로 두 배가 됩니다.<span class="when">12/31</span></span></span></label>
+      <label class="check"><input type="checkbox" id="chk4"><span class="txt"><span class="t">홈택스 '연말정산 미리보기'로 카드 사용액과 남은 한도를 확인했다</span><span class="m">1~9월 사용액이 결제수단별로 나옵니다. 10~11월분을 더해 문턱 통과 여부를 가늠하세요.<span class="when">12월 중</span></span></span></label>
+      <label class="check"><input type="checkbox" id="chk5"><span class="txt"><span class="t">월세를 계좌이체로 내고 이체 내역을 남겼다</span><span class="m">12월 31일 기준 무주택 세대주 · 전입신고 · 국민주택규모 또는 기준시가 4억원 이하.<span class="when">12/31</span></span></span></label>
+      <label class="check"><input type="checkbox" id="chk6"><span class="txt"><span class="t">연말 진료 · 검진 · 약값을 12월 안에 결제했다</span><span class="m">의료비는 총급여 3%를 넘긴 금액에 15% 세액공제. 문턱을 못 넘으면 0원입니다.<span class="when">12/31</span></span></span></label>
+      <label class="check"><input type="checkbox" id="chk7"><span class="txt"><span class="t">12월 학원비 등 교육비를 12월 안에 결제했다</span><span class="m">결제일이 속한 해에 귀속됩니다. 1월 결제분은 내년 교육비가 됩니다.<span class="when">12/31</span></span></span></label>
+      <label class="check"><input type="checkbox" id="chk8"><span class="txt"><span class="t">기부금을 실제로 입금하고 영수증 발급을 확인했다</span><span class="m">영수증 발급만으로는 부족합니다. 12월 31일 입금분까지 인정.<span class="when">12/31</span></span></span></label>
+      <label class="check"><input type="checkbox" id="chk9"><span class="txt"><span class="t">올해 혼인신고를 했다 (해당 시)</span><span class="m">혼인세액공제 50만원. 2024~2026년 신고분까지라 올해가 마지막입니다.<span class="when">12/31</span></span></span></label>
+      <label class="check"><input type="checkbox" id="chk10"><span class="txt"><span class="t">부양가족 · 자녀 수를 회사에 등록하고 확인했다</span><span class="m">2026년 사용분부터 카드 기본 한도가 자녀 등 1명 350만원, 2명 이상 400만원으로 늘어납니다.<span class="when">12월 중</span></span></span></label>
+      <label class="check"><input type="checkbox" id="chk11"><span class="txt"><span class="t">회사에 낼 서류를 준비했다</span><span class="m">주민등록등본, 임대차계약서 사본, 월세 이체 내역(월세 공제 시).<span class="when">12월 중</span></span></span></label>
+      <label class="check"><input type="checkbox" id="chk12"><span class="txt"><span class="t">2027년 1월 간소화 서비스 자료 점검을 예약해 뒀다</span><span class="m">간소화 서비스는 1월 중순에 열립니다. 빠진 자료는 직접 증빙을 챙겨야 합니다.<span class="when">2027.1</span></span></span></label>
+    </div>
+    <div class="check-actions">
+      <button type="button" class="btn-ghost" id="resetChecklist">체크 초기화</button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="disclaimer">
+      <h3>참고용 시뮬레이션입니다</h3>
+      <p>
+        이 계산기는 2026년 12월 4일 확인한 국세청 안내와 법령 원문(소득세법 제59조의3, 조세특례제한법 제95조의2·제126조의2)을 기준으로 합니다.
+        실제 공제 가능 여부와 금액은 소득·가구·지출 요건에 따라 달라지며, 이 계산기는 결정세액·기납부세액·다른 공제를 반영한 최종 환급액을 계산하지 않습니다.
+        신고 전에는 <b>국세청 홈택스 연말정산 간소화 서비스</b>와 회사 인사팀 안내를 확인하세요. 2026년 12월 이후 세법 개정은 반영되지 않았습니다.
+      </p>
+      <ul class="sources">
+        <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239025&amp;mi=2304" target="_blank" rel="noopener">국세청 연말정산 종합 안내 (월세액 세액공제)</a></li>
+        <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875&amp;mi=2238" target="_blank" rel="noopener">국세청 연금계좌 세액공제 안내</a></li>
+        <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7794" target="_blank" rel="noopener">국세청 신용카드 등 소득공제 안내</a></li>
+        <li><a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터 — 조세특례제한법 제95조의2 · 제126조의2, 소득세법 제59조의3</a></li>
+        <li><a href="https://www.hometax.go.kr/" target="_blank" rel="noopener">국세청 홈택스 — 연말정산 미리보기 · 간소화 서비스</a></li>
+      </ul>
+    </div>
+
+    <div class="cta">
+      <span class="t">12월에 손대야 하는 건 이 계산기 밖에 더 있습니다</span>
+      <span class="d">혼인신고, 의료비 3% 문턱, 학원비 결제일, 기부금 입금까지 — 12월 31일 전에 끝내야 하는 7가지를 정리했습니다.</span>
+      <a class="btn" href="https://moneyguardnote.tistory.com/1" target="_blank" rel="noopener">
+        생활경제 방어노트 1호 글 보기
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <p class="signoff">생활경제 방어노트 · 2026년 귀속 연말정산 무료 도구<br>세금 계산은 참고용이며, 최종 판단과 신고는 본인과 국세청 안내를 따릅니다.</p>
+  </footer>
+
+</main>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
